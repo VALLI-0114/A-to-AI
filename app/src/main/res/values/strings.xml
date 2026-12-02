@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">A to AI</string>
+    <string name="tagline">Intelligent Learning, Assessment &amp; Verified Credentials</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="get_started">Get Started with Google</string>
+    <string name="ask_a_to_ai">Ask A to AI</string>
+    <string name="examflow_title">A to AI ExamFlow</string>
+    <string name="certificate_title">Certificate of Completion</string>
+    <string name="verify_certificate">Verify Certificate</string>
+    <string name="certificate_ready_notification">Congratulations! You have successfully completed your course. Your certificate is ready to download.</string>
+</resources>

@@ -1,0 +1,435 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile for School Student, University Student, or Faculty Member",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["SCHOOL_STUDENT", "UNIVERSITY_STUDENT", "FACULTY"] },
+        "institution": { "type": "string" },
+        "academicLevel": { "type": "string" },
+        "department": { "type": "string" },
+        "facultyVerified": { "type": "boolean" },
+        "bio": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "role", "institution", "academicLevel", "department", "facultyVerified", "bio", "createdAt", "updatedAt"]
+    },
+    "UserDocument": {
+      "title": "UserDocument",
+      "description": "Private uploaded document chunks for Ask A to AI grounded Q&A",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "fileName": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "textPreview": { "type": "string" },
+        "chunkCount": { "type": "integer" },
+        "chunks": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "fileName", "mimeType", "textPreview", "chunkCount", "chunks", "createdAt", "updatedAt"]
+    },
+    "AiConversation": {
+      "title": "AiConversation",
+      "description": "Private Ask A to AI conversation thread",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "roleContext": { "type": "string" },
+        "documentId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "roleContext", "createdAt", "updatedAt"]
+    },
+    "AiMessage": {
+      "title": "AiMessage",
+      "description": "Message inside an Ask A to AI conversation",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sender": { "type": "string", "enum": ["USER", "AI"] },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sender", "text", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "User-scoped in-app notification",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string" },
+        "read": { "type": "boolean" },
+        "referenceId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "category", "read", "referenceId", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Faculty-owned course with completion criteria",
+      "type": "object",
+      "properties": {
+        "facultyId": { "type": "string" },
+        "facultyName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "subject": { "type": "string" },
+        "academicLevel": { "type": "string", "enum": ["SCHOOL", "UNIVERSITY", "ALL"] },
+        "classCode": { "type": "string" },
+        "published": { "type": "boolean" },
+        "requireAllLessons": { "type": "boolean" },
+        "requireAssignments": { "type": "boolean" },
+        "minQuizScore": { "type": "integer" },
+        "requireFinalExam": { "type": "boolean" },
+        "unitCount": { "type": "integer" },
+        "lessonCount": { "type": "integer" },
+        "enrolledCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["facultyId", "facultyName", "title", "description", "subject", "academicLevel", "classCode", "published", "requireAllLessons", "requireAssignments", "minQuizScore", "requireFinalExam", "unitCount", "lessonCount", "enrolledCount", "createdAt", "updatedAt"]
+    },
+    "CourseUnit": {
+      "title": "CourseUnit",
+      "description": "Unit inside a course",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "facultyId": { "type": "string" },
+        "published": { "type": "boolean" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "facultyId", "published", "title", "description", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Lesson with notes, analogies, code snippet, practice activity, and quiz",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "unitId": { "type": "string" },
+        "facultyId": { "type": "string" },
+        "published": { "type": "boolean" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "content": { "type": "string" },
+        "simpleAnalogies": { "type": "string" },
+        "codeSnippet": { "type": "string" },
+        "resourceUrl": { "type": "string" },
+        "activityPrompt": { "type": "string" },
+        "quizQuestion": { "type": "string" },
+        "quizOptions": { "type": "array" },
+        "quizCorrectIndex": { "type": "integer" },
+        "orderIndex": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "unitId", "facultyId", "published", "title", "summary", "content", "simpleAnalogies", "codeSnippet", "resourceUrl", "activityPrompt", "quizQuestion", "quizOptions", "quizCorrectIndex", "orderIndex", "durationMinutes", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Faculty course announcement",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "facultyId": { "type": "string" },
+        "facultyName": { "type": "string" },
+        "published": { "type": "boolean" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "facultyId", "facultyName", "published", "title", "body", "createdAt", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Student enrollment and progress record for a course",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "courseSubject": { "type": "string" },
+        "academicLevel": { "type": "string" },
+        "facultyId": { "type": "string" },
+        "facultyName": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "completedLessonIds": { "type": "array" },
+        "completedActivityIds": { "type": "array" },
+        "quizScores": { "type": "object" },
+        "averageQuizScore": { "type": "integer" },
+        "progressPercent": { "type": "integer" },
+        "courseCompleted": { "type": "boolean" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "courseTitle", "courseSubject", "academicLevel", "facultyId", "facultyName", "studentId", "studentName", "completedLessonIds", "completedActivityIds", "quizScores", "averageQuizScore", "progressPercent", "courseCompleted", "createdAt", "updatedAt"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Course assignment created by faculty",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "facultyId": { "type": "string" },
+        "published": { "type": "boolean" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "instructions": { "type": "string" },
+        "dueDateMillis": { "type": "integer" },
+        "maxMarks": { "type": "integer" },
+        "allowedFileTypes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "courseTitle", "facultyId", "published", "title", "description", "instructions", "dueDateMillis", "maxMarks", "allowedFileTypes", "createdAt", "updatedAt"]
+    },
+    "AssignmentSubmission": {
+      "title": "AssignmentSubmission",
+      "description": "Student submission and faculty grading record",
+      "type": "object",
+      "properties": {
+        "assignmentId": { "type": "string" },
+        "assignmentTitle": { "type": "string" },
+        "courseId": { "type": "string" },
+        "facultyId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "answerText": { "type": "string" },
+        "attachmentName": { "type": "string" },
+        "attachmentUri": { "type": "string" },
+        "status": { "type": "string", "enum": ["SUBMITTED", "GRADED"] },
+        "marks": { "type": "integer" },
+        "maxMarks": { "type": "integer" },
+        "feedback": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assignmentId", "assignmentTitle", "courseId", "facultyId", "studentId", "studentName", "answerText", "attachmentName", "attachmentUri", "status", "marks", "maxMarks", "feedback", "createdAt", "updatedAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "A to AI ExamFlow examination without answer keys",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "facultyId": { "type": "string" },
+        "facultyName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "instructions": { "type": "string" },
+        "accessToken": { "type": "string" },
+        "status": { "type": "string", "enum": ["DRAFT", "SCHEDULED", "LIVE", "COMPLETED", "CANCELLED"] },
+        "startTimeMillis": { "type": "integer" },
+        "endTimeMillis": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "totalMarks": { "type": "integer" },
+        "passingMarks": { "type": "integer" },
+        "maxAttempts": { "type": "integer" },
+        "negativeMarking": { "type": "boolean" },
+        "negativeMarksPerWrong": { "type": "number" },
+        "randomizeQuestions": { "type": "boolean" },
+        "randomizeOptions": { "type": "boolean" },
+        "resultsPublished": { "type": "boolean" },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "courseTitle", "facultyId", "facultyName", "title", "description", "instructions", "accessToken", "status", "startTimeMillis", "endTimeMillis", "durationMinutes", "totalMarks", "passingMarks", "maxAttempts", "negativeMarking", "negativeMarksPerWrong", "randomizeQuestions", "randomizeOptions", "resultsPublished", "questions", "createdAt", "updatedAt"]
+    },
+    "ExamAnswerKey": {
+      "title": "ExamAnswerKey",
+      "description": "Faculty-only protected examination answer key",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string" },
+        "facultyId": { "type": "string" },
+        "answers": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "facultyId", "answers", "createdAt", "updatedAt"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Student ExamFlow attempt with server-anchored deadline and answers",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string" },
+        "examTitle": { "type": "string" },
+        "courseId": { "type": "string" },
+        "facultyId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "attemptNumber": { "type": "integer" },
+        "status": { "type": "string", "enum": ["IN_PROGRESS", "SUBMITTED", "EVALUATED"] },
+        "startedAtMillis": { "type": "integer" },
+        "expiresAtMillis": { "type": "integer" },
+        "submittedAtMillis": { "type": "integer" },
+        "answers": { "type": "object" },
+        "questionScores": { "type": "object" },
+        "score": { "type": "integer" },
+        "totalMarks": { "type": "integer" },
+        "passed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "examTitle", "courseId", "facultyId", "studentId", "studentName", "attemptNumber", "status", "startedAtMillis", "expiresAtMillis", "submittedAtMillis", "answers", "questionScores", "score", "totalMarks", "passed", "createdAt", "updatedAt"]
+    },
+    "CourseCertificate": {
+      "title": "CourseCertificate",
+      "description": "Automatic verified course completion certificate",
+      "type": "object",
+      "properties": {
+        "certificateNumber": { "type": "string" },
+        "verificationToken": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseName": { "type": "string" },
+        "courseSubject": { "type": "string" },
+        "facultyId": { "type": "string" },
+        "facultyName": { "type": "string" },
+        "completionDateMillis": { "type": "integer" },
+        "status": { "type": "string", "enum": ["VALID", "REVOKED"] },
+        "revocationReason": { "type": "string" },
+        "revokedBy": { "type": "string" },
+        "revokedAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["certificateNumber", "verificationToken", "studentId", "studentName", "courseId", "courseName", "courseSubject", "facultyId", "facultyName", "completionDateMillis", "status", "revocationReason", "revokedBy", "revokedAtMillis", "createdAt", "updatedAt"]
+    },
+    "CertificateVerification": {
+      "title": "CertificateVerification",
+      "description": "Public non-PII certificate verification lookup record",
+      "type": "object",
+      "properties": {
+        "certificateNumber": { "type": "string" },
+        "verificationToken": { "type": "string" },
+        "studentName": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseName": { "type": "string" },
+        "facultyId": { "type": "string" },
+        "issuingPlatform": { "type": "string" },
+        "completionDateMillis": { "type": "integer" },
+        "status": { "type": "string", "enum": ["VALID", "REVOKED"] },
+        "revocationReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["certificateNumber", "verificationToken", "studentName", "courseId", "courseName", "facultyId", "issuingPlatform", "completionDateMillis", "status", "revocationReason", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and issuance audit log",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "action", "targetType", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile with role and verification status"
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/UserDocument" },
+      "description": "User's private uploaded documents for Ask A to AI"
+    },
+    "/users/{userId}/ai_conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/AiConversation" },
+      "description": "User's private AI tutor conversations"
+    },
+    "/users/{userId}/ai_conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/AiMessage" },
+      "description": "Messages inside user's AI tutor conversation"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "In-app notifications for the user"
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Courses managed by faculty"
+    },
+    "/courses/{courseId}/units/{unitId}": {
+      "schema": { "$ref": "#/entities/CourseUnit" },
+      "description": "Units within a course"
+    },
+    "/courses/{courseId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Lessons within a course"
+    },
+    "/courses/{courseId}/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Faculty announcements for a course"
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Student course enrollments and progress"
+    },
+    "/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/Assignment" },
+      "description": "Course assignments"
+    },
+    "/assignment_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/AssignmentSubmission" },
+      "description": "Student assignment submissions and grades"
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "A to AI ExamFlow examinations"
+    },
+    "/exam_answer_keys/{examId}": {
+      "schema": { "$ref": "#/entities/ExamAnswerKey" },
+      "description": "Faculty-only exam answer keys"
+    },
+    "/exam_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "Student exam attempts and evaluations"
+    },
+    "/certificates/{certificateId}": {
+      "schema": { "$ref": "#/entities/CourseCertificate" },
+      "description": "Issued course completion certificates"
+    },
+    "/certificate_verifications/{token}": {
+      "schema": { "$ref": "#/entities/CertificateVerification" },
+      "description": "Non-PII public verification records keyed by token"
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit log entries"
+    }
+  }
+}

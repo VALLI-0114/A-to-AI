@@ -1,0 +1,6 @@
+{
+  "name": "A to AI",
+  "description": "AI-powered educational platform for school students, university students, and faculty with courses, Ask A to AI tutor, ExamFlow QR exams, assignments, and verified completion certificates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
